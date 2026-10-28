@@ -34,6 +34,11 @@
     : scope === '1' ? wk => wk <= data.roundSplit : wk => wk > data.roundSplit;
   const pfRows = () => (data.portfolio && data.portfolio.rows) || [];
 
+  // 第 1 週全班都來不及參加：在徽章與參與週數裡算每個人都有出席（不影響誤差排名與模擬投資）
+  const CREDITED_WEEKS = [1];
+  const credited = () => CREDITED_WEEKS.filter(w => data.weeks.some(x => x.week === w && x.status === 'settled'));
+  const attendedWeeks = () => new Set([...credited(), ...data.me.filter(p => p.spx != null && p.ixic != null).map(p => p.week)]);
+
   const LEVELS = [[0, 'lv.0', '🐣'], [60, 'lv.1', '📈'], [150, 'lv.2', '🧐'], [260, 'lv.3', '📊'], [400, 'lv.4', '💼'], [600, 'lv.5', '🔮']];
 
   function computeXP() {
@@ -53,7 +58,7 @@
   function computeBadges() {
     const wm = weekMap();
     const sub = data.me.filter(p => p.spx != null && p.ixic != null);
-    const subWeeks = new Set(sub.map(p => p.week));
+    const subWeeks = attendedWeeks();
     const scored = sub.filter(p => p.error != null).sort((a, b) => a.week - b.week);
 
     let best = 0, cur = 0, prev = null;
@@ -65,7 +70,7 @@
     const champ = tops.some(top => top.some(x => x.rank === 1 && x.name === data.student.name));
     const podium = tops.some(top => top.some(x => x.name === data.student.name));
     const bear = sub.some(p => { const w = wm[p.week]; return w && w.spx != null && ((w.spx <= -1 && p.spx < 0) || (w.ixic <= -1 && p.ixic < 0)); });
-    const r1Weeks = data.weeks.filter(w => w.round === 1 && w.week !== 1).map(w => w.week);
+    const r1Weeks = data.weeks.filter(w => w.round === 1).map(w => w.week);
     const writer = sub.filter(p => (p.rationale || '').length >= 10).length;
 
     return [
@@ -333,7 +338,7 @@
         pf ? `<span class="${dirClass(pf.totalReturn)}">${signed(pf.totalReturn)}</span>${ar ? t('tile.assetRank', { n: ar.rank }) : ''}` : ''),
       tile(t('tile.hit'), scored.length ? Math.round(hits / (scored.length * 2) * 100) + '%' : '—',
         scored.length ? t('tile.hitSub', { h: hits, n: scored.length * 2 }) : ''),
-      tile(t('tile.weeks'), `${data.me.filter(p => p.spx != null && p.ixic != null).length}`,
+      tile(t('tile.weeks'), `${attendedWeeks().size}`,
         t('tile.settled', { n: settledCount }) + (me && me.missed ? t('tile.missed', { n: me.missed }) : '')),
     ].join('');
   }
@@ -525,7 +530,8 @@
       const p = mineByWeek[w.week] || {};
       const g = grade(p.error);
       const status = w.status === 'open' ? `<span class="chip">${t('status.open')}</span>` : w.status === 'pending' ? `<span class="chip">${t('status.pending')}</span>`
-        : g ? `<span class="chip ${g.cls}">${g.emoji} ${g.name}</span>` : (p.spx == null ? `<span class="chip">${t('status.none')}</span>` : '');
+        : g ? `<span class="chip ${g.cls}">${g.emoji} ${g.name}</span>`
+        : p.spx == null ? `<span class="chip">${t(credited().includes(w.week) ? 'status.credit' : 'status.none')}</span>` : '';
       const cell = v => `<td class="num ${dirClass(v)}">${signed(v)}</td>`;
       return `<tr class="${w.status === 'open' ? 'open' : ''}"><td>W${w.week}</td><td>${md(w.start)} → ${md(w.end)}</td>
         ${cell(p.spx)}${cell(w.spx)}${cell(p.ixic)}${cell(w.ixic)}

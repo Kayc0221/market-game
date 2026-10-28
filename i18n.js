@@ -117,6 +117,7 @@ window.I18N = (() => {
     'pf.long': ['多', 'L'], 'pf.short': ['空', 'S'],
     'pf.start': ['起始', 'Start'],
     'status.open': ['進行中', 'In progress'], 'status.pending': ['等待結算', 'Awaiting close'], 'status.none': ['未提交', 'Not submitted'],
+    'status.credit': ['✅ 出席（全班補記）', '✅ Attended (credited to all)'],
     'chart.title': ['預測 vs 實際', 'Prediction vs actual'],
     'chart.actual': ['實際漲跌', 'Actual change'], 'chart.actualShort': ['實際', 'Actual'],
     'chart.mine': ['我的預測', 'My prediction'],
@@ -165,7 +166,7 @@ window.I18N = (() => {
     'b.writer': [['分析師筆記', '寫下 3 次以上的預測理由'], ['Analyst notes', 'Write 3 or more rationales']],
     'b.money': [['第一桶金', '模擬投資某一週賺錢'], ['First profit', 'Make money in a simulated week']],
     'b.shortWin': [['放空獲利', '有放空部位的那一週賺錢'], ['Short winner', 'Profit in a week with a short position']],
-    'b.r1': [['R1 全勤', '第 2–8 週每週都提交'], ['R1 perfect attendance', 'Submit every week from 2 to 8']],
+    'b.r1': [['R1 全勤', '第 1–8 週每週都出席（第 1 週全班補記）'], ['R1 perfect attendance', 'Attend every week 1–8 (week 1 credited to all)']],
 
     // ---------- 課堂看板 ----------
     'd.title': ['課堂看板 · 華爾街預言家', 'Class dashboard · Wall Street Oracle'],
