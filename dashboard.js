@@ -262,6 +262,7 @@
     if (data) render();
   });
   $('fullscreen').addEventListener('click', toggleFullscreen);
+  $('ceremony').addEventListener('click', () => { if (data) window.Ceremony.open(data); });
   function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();

@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="ceremony.css">
 </head>
 <body class="dash">
   <header class="dash-bar">
@@ -19,6 +20,7 @@
     </nav>
     <div class="dash-actions">
       <span class="muted small" id="updated"></span>
+      <button class="cer-launch" id="ceremony" data-i18n="d.ceremony">🏆 頒獎典禮</button>
       <div class="lang-toggle on-dark"></div>
       <button class="icon-btn" id="refresh" data-i18n-aria="d.refresh" data-i18n-title="d.refresh">↻</button>
       <button class="icon-btn" id="theme" data-i18n-aria="d.theme" data-i18n-title="d.theme">◐</button>
@@ -80,6 +82,8 @@
   <script src="i18n.js"></script>
   <script src="demo.js"></script>
   <script src="common.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js"></script>
+  <script src="ceremony.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

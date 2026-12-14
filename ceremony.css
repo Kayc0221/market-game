@@ -1,0 +1,139 @@
+/* 賽季頒獎典禮：全螢幕、固定深色舞台（不跟隨深淺色主題） */
+.cer-launch { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: .9em;
+  padding: .45em .9em; border-radius: 999px; color: #2b1d00; background: linear-gradient(135deg, #ffe08a, #ffb02e);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 4px 14px rgba(255,176,46,.35); white-space: nowrap; }
+.cer-launch:hover { filter: brightness(1.06); }
+.cer-launch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body.cer-open { overflow: hidden; }
+
+.cer { --gold: #ffd25e; --gold-2: #ffb02e; --ink: #f6f3ea; --ink-2: rgba(246,243,234,.72); --spx: #5aa2ff; --ixic: #2fd39a;
+  --up: #ff7a7a; --down: #3ad06b;
+  position: fixed; inset: 0; z-index: 9000; color: var(--ink); overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  font-size: clamp(15px, 1.15vw + 6px, 30px); }
+.cer-bg { position: absolute; inset: 0;
+  background: radial-gradient(1200px 700px at 50% -10%, #1d3f7a 0%, #0b1730 55%, #05080f 100%); }
+.cer-bg::after { content: ""; position: absolute; inset: -50%;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0 20deg, rgba(255,210,94,.06) 20deg 25deg, transparent 25deg 60deg,
+    rgba(255,210,94,.05) 60deg 64deg, transparent 64deg 110deg, rgba(255,210,94,.06) 110deg 115deg, transparent 115deg 360deg);
+  animation: cer-spin 60s linear infinite; }
+@keyframes cer-spin { to { transform: rotate(360deg); } }
+
+.cer-stage { position: absolute; inset: 0 0 4.5em; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  padding: 2em 6vw; cursor: pointer; overflow-y: auto; }
+.cer-slide { width: 100%; max-width: 1400px; min-width: 0; justify-self: center; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.cer-slide.active { opacity: 1; transform: none; }
+
+.cer-kicker { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-size: .8em; font-weight: 700; margin-bottom: .6em; }
+.cer-title { font-size: 3.2em; line-height: 1.15; margin: 0 0 .3em; font-weight: 800;
+  background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cer-h2 { font-size: 2.2em; margin: 0 0 .25em; font-weight: 800; }
+.cer-sub { color: var(--ink-2); font-size: 1.15em; margin: 0 auto .8em; max-width: 50em; }
+.cer-sub.small { font-size: .95em; }
+.cer-note { color: var(--gold); font-size: .85em; }
+.cer-hint { color: var(--ink-2); font-size: .85em; margin-top: 2.5em; animation: cer-blink 2s ease-in-out infinite; }
+@keyframes cer-blink { 50% { opacity: .35; } }
+
+/* 依序出場 */
+.cer-slide.active > * { animation: cer-rise .7s both; }
+.cer-slide.active > *:nth-child(2) { animation-delay: .12s; }
+.cer-slide.active > *:nth-child(3) { animation-delay: .24s; }
+.cer-slide.active > *:nth-child(4) { animation-delay: .36s; }
+.cer-slide.active > *:nth-child(5) { animation-delay: .48s; }
+@keyframes cer-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* 市場回顧 */
+.cer-market { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2em; align-items: center; margin-top: 1em; text-align: left; }
+@media (max-width: 900px) { .cer-market { grid-template-columns: minmax(0, 1fr); } }
+.cer-chart { width: 100%; height: auto; overflow: visible; }
+.cer-base { stroke: rgba(255,255,255,.25); stroke-width: 1; }
+.cer-line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3000; stroke-dashoffset: 3000; }
+.cer-line.spx { stroke: var(--spx); } .cer-line.ixic { stroke: var(--ixic); }
+.cer-slide.active .cer-line { animation: cer-draw 2.4s .3s ease-in-out forwards; }
+.cer-slide.active .cer-line.ixic { animation-delay: .6s; }
+@keyframes cer-draw { to { stroke-dashoffset: 0; } }
+.cer-dot { opacity: 0; stroke: #05080f; stroke-width: 3; }
+.cer-dot.spx { fill: var(--spx); } .cer-dot.ixic { fill: var(--ixic); }
+.cer-slide.active .cer-dot { animation: cer-pop .4s 2.9s forwards; }
+@keyframes cer-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+.cer-dot { transform-box: fill-box; transform-origin: center; }
+.cer-mks { display: grid; gap: 1.2em; }
+.cer-mk { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: .9em 1.1em; }
+.cer-mk-name { font-weight: 700; display: flex; align-items: center; gap: .5em; }
+.cer-mk-name i { width: 1.2em; height: 4px; border-radius: 4px; display: inline-block; }
+.cer-mk.spx i { background: var(--spx); } .cer-mk.ixic i { background: var(--ixic); }
+.cer-mk-total { font-size: 2.2em; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cer-mk-total.up { color: var(--up); } .cer-mk-total.down { color: var(--down); }
+.cer-mk-row { color: var(--ink-2); font-size: .8em; }
+
+/* 全班數據 */
+.cer-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; margin-top: 1.5em; }
+@media (max-width: 900px) { .cer-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cer-stats div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 1.2em .8em; }
+.cer-stats b { display: block; font-size: 2.8em; line-height: 1.1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.cer-stats span { color: var(--ink-2); font-size: .9em; }
+
+/* 特別獎：翻牌揭曉 */
+.cer-award-icon { font-size: 4.2em; line-height: 1; margin-bottom: .2em; filter: drop-shadow(0 6px 18px rgba(255,210,94,.35)); }
+.cer-slide.active .cer-award-icon { animation: cer-bounce 1s both; }
+@keyframes cer-bounce { 0% { opacity: 0; transform: scale(.3) rotate(-12deg); } 60% { opacity: 1; transform: scale(1.12) rotate(4deg); } 100% { transform: none; } }
+.cer-card { perspective: 1200px; width: min(40em, 90%); margin: 1.2em auto 0; }
+.cer-card-in { position: relative; min-height: 9em; transition: transform .9s cubic-bezier(.2,.8,.2,1.15); transform-style: preserve-3d; }
+.cer-card-front, .cer-card-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 24px; display: grid; place-items: center; padding: 1em 1.4em; }
+.cer-card-front { font-size: 4em; line-height: 1; padding: 0; font-weight: 800; color: var(--gold); background: rgba(255,255,255,.06);
+  border: 2px dashed rgba(255,210,94,.5); animation: cer-pulse 1.6s ease-in-out infinite; }
+@keyframes cer-pulse { 50% { box-shadow: 0 0 0 10px rgba(255,210,94,.08); } }
+.cer-card-back { transform: rotateY(180deg); align-content: center; gap: .3em;
+  background: linear-gradient(135deg, rgba(255,210,94,.22), rgba(255,176,46,.08)); border: 2px solid var(--gold);
+  box-shadow: 0 0 60px rgba(255,210,94,.25); }
+.cer-slide.s1 .cer-card-in { transform: rotateY(180deg); }
+.cer-name { display: inline-block; font-size: 2.3em; font-weight: 800; margin: 0 .35em; line-height: 1.2; }
+.cer-stat { color: var(--ink-2); font-size: .95em; line-height: 1.6; }
+
+/* 總冠軍頒獎台 */
+.cer-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 1.2em; width: min(1000px, 100%); margin: 1em auto 0; }
+.cer-ped { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.cer-ped-who { opacity: 0; transform: translateY(20px) scale(.9); transition: opacity .6s .5s, transform .6s .5s; min-height: 5em;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.cer-ped .cer-name { font-size: 1.7em; margin: 0; }
+.cer-ped.r1 .cer-name { font-size: 2.3em; color: var(--gold); text-shadow: 0 0 30px rgba(255,210,94,.5); }
+.cer-ped-avg { color: var(--ink-2); font-size: .85em; margin-top: .2em; }
+.cer-ped-bar { width: 100%; height: 0; border-radius: 18px 18px 6px 6px; display: grid; place-items: start center; padding-top: .3em; font-size: 2em;
+  transition: height 1s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+.cer-ped.r1 .cer-ped-bar { background: linear-gradient(180deg, #ffe08a, #c98500); }
+.cer-ped.r2 .cer-ped-bar { background: linear-gradient(180deg, #e6ebf1, #8f99a6); }
+.cer-ped.r3 .cer-ped-bar { background: linear-gradient(180deg, #f0b98a, #9b5a2e); }
+.cer-slide.s1 .cer-ped.r3 .cer-ped-bar { height: 11vh; } .cer-slide.s1 .cer-ped.r3 .cer-ped-who { opacity: 1; transform: none; }
+.cer-slide.s2 .cer-ped.r2 .cer-ped-bar { height: 17vh; } .cer-slide.s2 .cer-ped.r2 .cer-ped-who { opacity: 1; transform: none; }
+.cer-slide.s3 .cer-ped.r1 .cer-ped-bar { height: 24vh; } .cer-slide.s3 .cer-ped.r1 .cer-ped-who { opacity: 1; transform: none; }
+.cer-ped-bar span { opacity: 0; transition: opacity .4s .7s; }
+.cer-slide.s1 .r3 .cer-ped-bar span, .cer-slide.s2 .r2 .cer-ped-bar span, .cer-slide.s3 .r1 .cer-ped-bar span { opacity: 1; }
+.cer-gift { opacity: 0; font-size: 1.2em; font-weight: 700; color: var(--gold); margin: .6em 0 0; transition: opacity .6s 1.4s; }
+.cer-slide.s3 .cer-gift { opacity: 1; animation: cer-blink 2.4s 2s ease-in-out infinite; }
+
+/* 謝幕：前十名 */
+.cer-final { list-style: none; padding: 0; margin: 1em auto 0; width: min(34em, 100%); display: grid; gap: .25em; text-align: left; font-size: .9em; }
+.cer-final li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: .8em; align-items: center;
+  background: rgba(255,255,255,.05); border-radius: 12px; padding: .25em .9em; font-variant-numeric: tabular-nums; }
+.cer-final li:nth-child(-n+3) { background: rgba(255,210,94,.14); }
+.cer-final-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cer-slide.active .cer-final li { animation: cer-rise .5s both; }
+.cer-slide.active .cer-final li:nth-child(n) { animation-delay: calc(.5s + var(--i, 0) * .08s); }
+
+/* 控制列 */
+.cer-close { position: absolute; top: .8em; right: .8em; z-index: 2; }
+.cer-nav { position: absolute; left: 0; right: 0; bottom: 1em; display: flex; align-items: center; justify-content: center; gap: 1em; z-index: 2; }
+.cer-close, .cer-nav button { appearance: none; width: 2.2em; height: 2.2em; border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.08); color: var(--ink); font: inherit; font-size: 1em; line-height: 1; cursor: pointer; }
+.cer-close:hover, .cer-nav button:hover { background: rgba(255,255,255,.18); }
+.cer-nav button:disabled { opacity: .3; cursor: default; }
+.cer-close:focus-visible, .cer-nav button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cer-dots { display: flex; gap: .45em; }
+.cer-dots i { width: .5em; height: .5em; border-radius: 50%; background: rgba(255,255,255,.25); transition: all .3s; }
+.cer-dots i.done { background: rgba(255,210,94,.55); }
+.cer-dots i.on { background: var(--gold); width: 1.4em; border-radius: 99px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cer *, .cer *::before, .cer *::after, .cer-bg::after { animation: none !important; transition: none !important; }
+  .cer-line { stroke-dashoffset: 0; } .cer-dot { opacity: 1; } .cer-slide { opacity: 1; transform: none; }
+}
