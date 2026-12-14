@@ -11,6 +11,7 @@
   let charts = {};
   let countdownTimer = null;
   let trade = null; // 本週表單裡的投資配置
+  let commentWeek = null; // 正在看哪一週的講評
 
   const store = {
     get() { try { return localStorage.getItem(STORE_KEY); } catch { return null; } },
@@ -100,6 +101,7 @@
     renderMission();
     renderTiles();
     renderPodium();
+    renderComments();
     renderPortfolio();
     renderCharts();
     renderMyTarget();
@@ -349,6 +351,24 @@
     $('podium').innerHTML = podiumHtml(ls && data.highlights && data.highlights[ls.week], { me: data.student.name });
   }
 
+  // ---------- 每週講評 ----------
+  function renderComments() {
+    const comments = data.comments || {};
+    const weeks = Object.keys(comments).map(Number).sort((a, b) => b - a);
+    const sel = $('comment-week');
+    if (!weeks.length) {
+      $('comment-title').textContent = t('c.titleNone');
+      $('comment-body').innerHTML = `<p class="muted">${t('c.empty')}</p>`;
+      sel.hidden = true;
+      return;
+    }
+    if (!weeks.includes(commentWeek)) commentWeek = weeks[0];
+    sel.hidden = weeks.length < 2;
+    sel.innerHTML = weeks.map(w => `<option value="${w}" ${w === commentWeek ? 'selected' : ''}>${t('c.option', { w })}</option>`).join('');
+    $('comment-title').textContent = t('c.title', { w: commentWeek });
+    $('comment-body').innerHTML = MPG.commentHtml(comments[commentWeek]);
+  }
+
   // ---------- 模擬投資：資產卡 ----------
   function renderPortfolio() {
     const card = $('portfolio-card');
@@ -577,6 +597,7 @@
     show('login');
     $('sid').focus();
   });
+  $('comment-week').addEventListener('change', e => { commentWeek = +e.target.value; renderComments(); });
   $('board-tabs').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;

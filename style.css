@@ -320,3 +320,9 @@ figcaption { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bott
 .login-card { position: relative; }
 .login-lang { position: absolute; top: 14px; right: 14px; }
 .hero-actions { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- 每週講評 ---------- */
+.comment p { margin: 0 0 .75em; line-height: 1.75; max-width: 75ch; }
+.comment p:last-child { margin-bottom: 0; }
+.comment strong { color: var(--ink); }
+.mini-select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; }

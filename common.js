@@ -150,6 +150,16 @@ window.MPG = (() => {
       </li>`).join('')}</ol>`;
   }
 
+  /** 某一週的講評，依目前語言選中文或英文（缺的話用另一個語言）。 */
+  function commentHtml(c) {
+    if (!c) return '';
+    const en = window.I18N.lang === 'en';
+    const text = (en ? c.en : c.zh) || c.en || c.zh || '';
+    const note = en && !c.en ? t('c.onlyZh') : !en && !c.zh ? t('c.onlyEn') : '';
+    const body = text.split(/\n\s*\n/).map(par => `<p>${esc(par.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</p>`).join('');
+    return (note ? `<p class="muted small">${note}</p>` : '') + body;
+  }
+
   /** Chart.js 的共用外觀，顏色從 CSS 變數讀。 */
   function chartOptions() {
     return {
@@ -177,5 +187,5 @@ window.MPG = (() => {
     return rows;
   }
 
-  return { API_URL, api, esc, css, signed, dirClass, arrow, md, price, money, signedMoney, assetStandings, sameSign, medal, fmtDeadline, grade, dirHits, standings, renderTarget, podiumHtml, chartOptions };
+  return { commentHtml, API_URL, api, esc, css, signed, dirClass, arrow, md, price, money, signedMoney, assetStandings, sameSign, medal, fmtDeadline, grade, dirHits, standings, renderTarget, podiumHtml, chartOptions };
 })();

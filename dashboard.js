@@ -52,6 +52,7 @@
       return;
     }
     renderHero();
+    renderComment();
     renderClassTarget();
     renderPodium();
     renderBoard();
@@ -112,6 +113,14 @@
           <div>${t('d.bestErr')}<b>${scored.length ? scored[0].error.toFixed(2) : '—'}</b></div>
           <div title="${esc(t('d.consensusTip'))}">${t('d.consensus')}<b>${consensus == null ? '—' : consensus.toFixed(2)}</b></div>` : ''}
         </div></div>`;
+  }
+
+  function renderComment() {
+    const c = data.comments && data.comments[week];
+    $('dash-comment').hidden = !c;
+    if (!c) return;
+    $('dcomment-title').textContent = t('c.title', { w: week });
+    $('dcomment-body').innerHTML = MPG.commentHtml(c);
   }
 
   function renderClassTarget() {

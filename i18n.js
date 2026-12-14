@@ -168,6 +168,15 @@ window.I18N = (() => {
     'b.shortWin': [['放空獲利', '有放空部位的那一週賺錢'], ['Short winner', 'Profit in a week with a short position']],
     'b.r1': [['R1 全勤', '第 1–8 週每週都出席（第 1 週全班補記）'], ['R1 perfect attendance', 'Attend every week 1–8 (week 1 credited to all)']],
 
+    // ---------- 每週講評 ----------
+    'c.title': ['📝 第 {w} 週講評', '📝 Week {w} commentary'],
+    'c.titleNone': ['📝 每週講評', '📝 Weekly commentary'],
+    'c.empty': ['每週結算後，老師的講評會出現在這裡。', 'The weekly commentary appears here after each week settles.'],
+    'c.pick': ['選擇講評週次', 'Choose a week'],
+    'c.option': ['第 {w} 週', 'Week {w}'],
+    'c.onlyZh': ['', '(This week’s commentary is only available in Chinese.)'],
+    'c.onlyEn': ['（本週講評只有英文版）', ''],
+
     // ---------- 課堂看板 ----------
     'd.title': ['課堂看板 · 華爾街預言家', 'Class dashboard · Wall Street Oracle'],
     'd.brand': ['課堂看板', 'Class dashboard'],
